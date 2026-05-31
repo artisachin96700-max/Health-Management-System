@@ -1,0 +1,84 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f9ff;
+}
+
+.content{
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: red;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(30, 115, 190, 0.6), rgba(30, 115, 190, 0.6)),
+    url('/static/images/doctor-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+    color: white;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+/* SECTION BOX */
+.section-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.section-box:hover {
+    transform: translateY(-5px);
+}
+
+/* LIST */
+.why-list {
+    list-style: none;
+    padding: 0;
+}
+
+.why-list li {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* TEAM */
+.team-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.team-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    /* PNG ke liye best */
+    border-radius: 10px;
+    background: #eaf2ff;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+
+}
+
+.team-card h5 {
+    margin-top: 15px;
+}
+
+.team-card p {
+    color: gray;
+}
+
+/* FOOTER */
+footer {
+    background: #f8f9fa;
+}
+

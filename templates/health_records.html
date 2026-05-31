@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Records</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f4f7fb;
+      }
+      
+      /* Hero */
+      .hero {
+        background: linear-gradient(to right, #0d6efd, #0a58ca);
+        color: white;
+        padding: 70px 0;
+        text-align: center;
+      }
+      
+      /* Card */
+      .record-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+      
+      .record-card:hover {
+        transform: translateY(-5px);
+      }
+      
+      .icon {
+        font-size: 35px;
+        color: #0d6efd;
+        margin-bottom: 10px;
+      }
+      
+      .btn-custom {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 10px;
+      }
+      
+      .btn-custom:hover {
+        background-color: #0b5ed7;
+      }
+      
+      .section-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">Health Management System</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'services' %}">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'departments' %}">Departments</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Health Records</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>Your Health Records</h1>
+        <p>Access your medical history securely anytime</p>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <div class="container my-4">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="🔍 Search your records..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- RECORD TYPES -->
+    <div class="container my-5">
+      <h2 class="section-title">Your Records</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="record-card">
+            <i class="fa-solid fa-file-prescription icon"></i>
+            <h5>Prescriptions</h5>
+            <p>View all your doctor prescriptions.</p>
+            <button class="btn btn-custom">View</button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="record-card">
+            <i class="fa-solid fa-file-medical icon"></i>
+            <h5>Lab Reports</h5>
+            <p>Access your test reports.</p>
+            <button class="btn btn-custom">Download</button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="record-card">
+            <i class="fa-solid fa-clock-rotate-left icon"></i>
+            <h5>Medical History</h5>
+            <p>Track your past treatments.</p>
+            <button class="btn btn-custom">View History</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMPLE RECORD TABLE -->
+    <div class="container my-5">
+      <h2 class="section-title">Recent Records</h2>
+
+      <div class="table-responsive">
+        <table class="table table-bordered bg-white">
+          <thead class="table-primary">
+            <tr>
+              <th>Date</th>
+              <th>Doctor</th>
+              <th>Department</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12 April 2026</td>
+              <td>Dr. Sharma</td>
+              <td>Cardiology</td>
+              <td>
+                <button class="btn btn-sm btn-custom">Download</button>
+              </td>
+            </tr>
+            <tr>
+              <td>10 April 2026</td>
+              <td>Dr. Khan</td>
+              <td>Dermatology</td>
+              <td>
+                <button class="btn btn-sm btn-custom">Download</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container text-center my-5">
+      <h3>Need a New Checkup?</h3>
+      <p>Book your appointment easily</p>
+
+      <a href="{% url 'appointment' %}" class="btn btn-custom px-4">Book Appointment</a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 p-3 bg-light">
+      <p class="mb-0">© 2026 Health Management System</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

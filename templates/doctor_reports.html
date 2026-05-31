@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { background:#f4f8fb; }
+
+    .card {
+      border:none;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      text-align:center;
+      padding:20px;
+    }
+
+    .title { font-size:18px; color:#555; }
+    .value { font-size:28px; font-weight:bold; }
+  </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+  <h3>📊 Reports Overview</h3>
+
+  <div class="row mt-4">
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="title">Total Appointments</div>
+        <div class="value">{{ total_appointments }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="title">Total Patients</div>
+        <div class="value">{{ total_patients }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="title">Pending</div>
+        <div class="value text-warning">{{ pending }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mt-3">
+      <div class="card">
+        <div class="title">Accepted</div>
+        <div class="value text-success">{{ accepted }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mt-3">
+      <div class="card">
+        <div class="title">Rejected</div>
+        <div class="value text-danger">{{ rejected }}</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

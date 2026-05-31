@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facilities - HMIS</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f9ff;
+      color: #142343;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(30,115,190,0.7), rgba(30,115,190,0.7)),
+                  url('{% static "imgs/homepageBackgroundImg.png" %}');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      color: white;
+      border-bottom-left-radius: 60px;
+      border-bottom-right-radius: 60px;
+      text-align: center;
+    }
+
+    /* MAIN CARD */
+    .main-card {
+      margin-top: -60px;
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+
+    /* FACILITY BOX */
+    .facility-box {
+      background: #f4f8fc;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .facility-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .facility-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+      color: #1E73BE;
+    }
+
+    /* TABLE */
+    .table {
+      margin-top: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: #1E73BE;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #155a96;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 15px;
+      color: #6d7d9e;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔵 NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+
+    <!-- ✅ LOGO CLICK → HOME -->
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}">HealthCare</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'facilities' %}">Facilities</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'floating_contact' %}">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- 🔵 HERO -->
+<section class="hero">
+  <h1>Our Facilities</h1>
+  <p>Explore healthcare centers and services</p>
+</section>
+
+<!-- 🔵 MAIN CONTENT -->
+<div class="container">
+  <div class="main-card">
+
+    <!-- FACILITY TYPES -->
+    <div class="row text-center g-4">
+
+      <div class="col-md-4">
+        <div class="facility-box">
+          <div class="facility-icon">🏥</div>
+          <h5>Hospitals</h5>
+          <p>Government & private hospitals</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="facility-box">
+          <div class="facility-icon">🏢</div>
+          <h5>Clinics</h5>
+          <p>Primary healthcare centers</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="facility-box">
+          <div class="facility-icon">🧪</div>
+          <h5>Laboratories</h5>
+          <p>Diagnostic labs & testing</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <h4 class="mt-5">Facility List</h4>
+
+    <table class="table table-striped text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>AIIMS Delhi</td>
+          <td>Hospital</td>
+          <td>Delhi</td>
+          <td><span class="badge bg-success">Active</span></td>
+        </tr>
+
+        <tr>
+          <td>City Clinic</td>
+          <td>Clinic</td>
+          <td>Mumbai</td>
+          <td><span class="badge bg-success">Active</span></td>
+        </tr>
+
+        <tr>
+          <td>Health Lab</td>
+          <td>Laboratory</td>
+          <td>Bangalore</td>
+          <td><span class="badge bg-warning">Pending</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 HealthCare Service. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

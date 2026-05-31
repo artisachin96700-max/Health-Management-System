@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cardiology Department</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f4f7fb;
+      }
+      
+      /* Header */
+      .header-section {
+        background: linear-gradient(to right, #0d6efd, #0a58ca);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+      }
+      
+      /* Content Card */
+      .content-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: -40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .icon-large {
+        font-size: 50px;
+        color: #0d6efd;
+        margin-bottom: 15px;
+      }
+      
+      .btn-custom {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 10px;
+      }
+      
+      .btn-custom:hover {
+        background-color: #0b5ed7;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">Health Management System</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'departments' %}">Departments</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="header-section">
+      <div class="container">
+        <i class="fa-solid fa-heart-pulse icon-large"></i>
+        <h1>Cardiology Department</h1>
+        <p>Expert care for your heart health</p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+      <div class="content-card text-center">
+        <h3 class="mb-3">About Cardiology</h3>
+        <p>Our Cardiology Department provides comprehensive care for heart-related conditions including diagnosis, treatment, and preventive care. We use advanced technology and expert doctors to ensure the best outcomes.</p>
+
+        <div class="row mt-4">
+          <div class="col-md-4">
+            <h5>✔ Heart Checkups</h5>
+            <p>Regular monitoring and diagnosis.</p>
+          </div>
+
+          <div class="col-md-4">
+            <h5>✔ ECG & Tests</h5>
+            <p>Advanced heart testing services.</p>
+          </div>
+
+          <div class="col-md-4">
+            <h5>✔ Emergency Care</h5>
+            <p>24/7 cardiac emergency support.</p>
+          </div>
+        </div>
+
+        <!-- BUTTON -->
+        <div class="mt-4">
+          <a href="{% url 'cardiology_doctors' %}" class="btn btn-custom px-4">View All Doctors</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 p-3 bg-light">
+      <p class="mb-0">© 2026 Health Management System</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

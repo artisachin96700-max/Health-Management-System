@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emergency Services</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f4f7fb;
+      }
+      
+      /* HERO */
+      .hero {
+        background: linear-gradient(to right, #dc3545, #b02a37);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: bold;
+      }
+      
+      /* Cards */
+      .card-custom {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+      
+      .card-custom:hover {
+        transform: translateY(-5px);
+      }
+      
+      .icon {
+        font-size: 35px;
+        color: #dc3545;
+        margin-bottom: 10px;
+      }
+      
+      .btn-danger-custom {
+        background-color: #dc3545;
+        color: white;
+        border-radius: 10px;
+      }
+      
+      .btn-danger-custom:hover {
+        background-color: #bb2d3b;
+      }
+      
+      .section-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-danger" href="{% url 'home' %}">🚨 Emergency Care</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'services' %}">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'departments' %}">Departments</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active text-danger" href="#">Emergency</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>24/7 Emergency Services</h1>
+        <p>Immediate care when you need it the most</p>
+
+        <!-- CALL BUTTON -->
+        <a href="tel:108" class="btn btn-light mt-3 px-4">📞 Call Emergency (108)</a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <div class="container my-5">
+      <h2 class="section-title">Emergency Facilities</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-custom">
+            <i class="fa-solid fa-truck-medical icon"></i>
+            <h5>Ambulance Service</h5>
+            <p>Fast ambulance support available 24/7.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-custom">
+            <i class="fa-solid fa-user-doctor icon"></i>
+            <h5>Emergency Doctors</h5>
+            <p>Highly experienced doctors ready anytime.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-custom">
+            <i class="fa-solid fa-bed icon"></i>
+            <h5>ICU Support</h5>
+            <p>Advanced ICU care for critical patients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTION -->
+    <div class="container my-5">
+      <h2 class="section-title">What To Do In Emergency?</h2>
+
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card-custom">
+            <h6>1️⃣ Call Immediately</h6>
+            <p>Dial emergency number quickly.</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-custom">
+            <h6>2️⃣ Stay Calm</h6>
+            <p>Keep patient stable and calm.</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-custom">
+            <h6>3️⃣ Provide Info</h6>
+            <p>Give accurate location </p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-custom">
+            <h6>4️⃣ Get Help</h6>
+            <p>Follow doctor instructions carefully.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container text-center my-5">
+      <h3>Need Immediate Help?</h3>
+      <p>Our emergency team is always ready</p>
+
+      <a href="tel:108" class="btn btn-danger-custom px-4">🚨 Call Now</a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 p-3 bg-light">
+      <p class="mb-0">© 2026 Health Management System</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

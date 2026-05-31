@@ -1,0 +1,190 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - HMIS</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #eef4ff;
+        }
+
+        .login-navbar .container-fluid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .login-navbar .login-logo {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 90px;
+        }
+
+        .login-navbar .navbar-brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: rgb(30, 115, 190);
+        }
+
+        .login-hero {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('{% static "imgs/homepageBackgroundImg.png" %}');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(4px);
+        }
+
+        .login-card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+            padding: 2.25rem 2rem;
+        }
+
+        .logo-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: rgba(30, 115, 190, 0.12);
+            display: grid;
+            place-items: center;
+            margin: 0 auto 1rem;
+        }
+
+        .logo-circle img {
+            width: 38px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #1b2c58;
+        }
+
+        .form-control {
+            border-radius: 16px;
+            padding: 1rem;
+            background: #f6f9ff;
+            border: 1px solid #d9e4f6;
+            margin-bottom: 1rem;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: rgb(30, 115, 190);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: rgb(30, 115, 190);
+            border-radius: 16px;
+            padding: 14px;
+            font-weight: 700;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.3rem;
+            color: #6b7280;
+        }
+
+        .login-footer a {
+            color: rgb(30, 115, 190);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar bg-white login-navbar">
+    <div class="container-fluid">
+
+        <!-- LOGO -->
+        <img src="{% static 'imgs/Main-logo.png' %}" class="login-logo">
+
+        <!-- CLICK → HOME -->
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Health Management System
+        </a>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+<main class="login-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="login-card-wrapper">
+        <div class="login-card">
+
+            <div class="logo-circle">
+                <img src="{% static 'imgs/Main-logo.png' %}">
+            </div>
+
+            <h2>Login</h2>
+
+            <!-- FORM -->
+            <form method="POST">
+                {% csrf_token %}
+                
+                <input type="email" class="form-control" placeholder="Email" name="email">
+                <input type="password" class="form-control" placeholder="Password" name="password">
+
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <!-- REGISTER LINK -->
+            <div class="login-footer">
+                Don't have an account? 
+                <a href="{% url 'services' %}">Register</a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

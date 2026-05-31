@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Health Management System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f4f7fb;
+      }
+      
+      /* HERO */
+      .hero {
+        background: linear-gradient(to right, #0d6efd, #0a58ca);
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: bold;
+      }
+      
+      /* Cards */
+      .card-box {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+      
+      .card-box:hover {
+        transform: translateY(-5px);
+      }
+      
+      /* Section title */
+      .section-title {
+        text-align: center;
+        margin: 40px 0;
+        font-weight: bold;
+      }
+      
+      /* Emergency Button */
+      .emergency-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: red;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      
+      .emergency-btn:hover {
+        background: darkred;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🔵 NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm px-3">
+      <div class="container-fluid">
+        <img src="{% static 'imgs/Main-Logo.png' %}" style="max-width:100px;" />
+
+        <a class="navbar-brand fw-bold text-primary">Health Management System</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="{% url 'home' %}"></a>
+            </li>
+          </ul>
+
+          <!-- RIGHT SIDE BUTTONS -->
+          <div class="d-flex gap-2">
+            <a href="{% url 'admin_login' %}" class="btn btn-outline-primary">Admin Login</a>
+            <a href="{% url 'patient_login' %}" class="btn btn-outline-success">Patient Login</a>
+            <a href="{% url 'doctor_login' %}" class="btn btn-outline-info">Doctor Login</a>
+            {% comment %} <a href="{% url 'register' %}" class="btn btn-outline-secondary">Register</a> {% endcomment %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 🔵 HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>Your Health, Our Priority</h1>
+        <p class="mt-3">Book appointments, access records & get care anytime</p>
+
+        <a href="{% url 'patient_login' %}" class="btn btn-light mt-3 px-4">Book Appointment</a>
+      </div>
+    </section>
+
+    <!-- 🔵 ABOUT SECTION -->
+    <div class="container my-5 py-4">
+      <h2 class="section-title">About Our Hospital</h2>
+
+      <div class="row align-items-center g-5">
+        <!-- TEXT SIDE -->
+        <div class="col-md-6">
+          <div class="p-3">
+            <h4 class="fw-bold text-primary mb-3">We Care About Your Health</h4>
+
+            <p class="text-muted">We provide world-class healthcare services with experienced doctors and modern facilities. Our goal is to ensure the best treatment and patient care 24/7.</p>
+
+            <p class="text-muted">From emergency services to online appointments, everything is designed for your comfort and safety.</p>
+
+            <!-- Features -->
+            <ul class="list-unstyled mt-4">
+              <li class="mb-2">✔ 24/7 Emergency Support</li>
+              <li class="mb-2">✔ Expert & Certified Doctors</li>
+              <li class="mb-2">✔ Advanced Medical Technology</li>
+              <li class="mb-2">✔ Easy Online Appointment System</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- IMAGE SIDE -->
+        <div class="col-md-6 text-center">
+          <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <img src="{% static 'imgs/hospital.jpg' %}" class="img-fluid" alt="hospital" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔵 SERVICES -->
+    <div class="container my-5">
+      <h2 class="section-title">Our Services</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-box">
+            <h5>Find Doctor</h5>
+            <p>Search top specialists easily.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-box">
+            <h5>Book Appointment</h5>
+            <p>Quick and easy scheduling.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-box">
+            <h5>Health Records</h5>
+            <p>Secure medical history access.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔵 FEATURES -->
+    <div class="container my-5">
+      <h2 class="section-title">Why Choose Us?</h2>
+
+      <div class="row text-center g-4">
+        <div class="col-md-3">
+          <div class="card-box">✔ Experienced Doctors</div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-box">⚡ Fast Service</div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-box">🏥 Modern Equipment</div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-box">📞 24/7 Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔵 FOOTER -->
+    <footer class="text-center p-3 bg-light">
+      <p>© 2026 Health Management System | All Rights Reserved</p>
+    </footer>
+
+    <!-- 🚨 FLOATING EMERGENCY BUTTON -->
+    <a href="{% url 'floating_emergency' %}" class="emergency-btn">🚨 Emergency</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

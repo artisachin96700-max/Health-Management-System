@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book Appointment</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-color: #f4f7fb;
+      }
+      
+      .header-section {
+        background: linear-gradient(to right, #0d6efd, #0a58ca);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+      }
+      
+      .form-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: -50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .btn-custom {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 10px;
+      }
+      
+      .btn-custom:hover {
+        background-color: #0b5ed7;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ✅ FORM START -->
+    <form method="POST" action="{% url 'book_appointment' %}">
+      {% csrf_token %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">Health Management System</a>
+
+          <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'services' %}">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'departments' %}">Departments</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Header -->
+      <section class="header-section">
+        <div class="container">
+          <h1>Book Appointment</h1>
+          <p>Schedule your visit with ease</p>
+        </div>
+      </section>
+
+      <!-- Form -->
+      <div class="container">
+        <div class="form-container">
+          <h4 class="mb-4">Fill Appointment Details</h4>
+
+          <div class="row g-3">
+            <!-- ✅ FIXED: added name -->
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder="Full Name" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="email" name="email" class="form-control" placeholder="Email Address" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required />
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-6">
+              <select id="department" name="department" class="form-select" required>
+                <option value="">Select Department</option>
+                {% for dept in departments %}
+                  <option value="{{ dept.id }}">{{ dept.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Doctor -->
+            <div class="col-md-6">
+              <select id="doctor" name="doctor" class="form-select" required>
+                <option value="">Select Doctor</option>
+              </select>
+            </div>
+
+            <!-- ✅ FIXED: added name -->
+            <div class="col-md-6">
+              <input type="date" name="date" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="time" name="time" class="form-control" required />
+            </div>
+
+            <!-- ✅ FIXED -->
+            <div class="col-12">
+              <textarea name="problem" class="form-control" rows="3" placeholder="Describe your problem"></textarea>
+            </div>
+
+            <div class="col-12 text-center">
+              <button type="submit" class="btn btn-custom px-5">Confirm Appointment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ FORM END -->
+    </form>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 p-3 bg-light">
+      <p class="mb-0">© 2026 Health Management System</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ FIXED: only one jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- ✅ AJAX -->
+    <script>
+      $(document).ready(function () {
+        $('#department').on('change', function () {
+          var deptId = $(this).val()
+      
+          $.ajax({
+            url: '/get-doctors/',
+            type: 'GET',
+            data: {
+              department_id: deptId
+            },
+            success: function (data) {
+              var doctorDropdown = $('#doctor')
+              doctorDropdown.empty()
+      
+              doctorDropdown.append('<option value="">Select Doctor</option>')
+      
+              data.forEach(function (doc) {
+                doctorDropdown.append('<option value="' + doc.id + '">' + doc.name + '</option>')
+              })
+            }
+          })
+        })
+      })
+    </script>
+  </body>
+</html>

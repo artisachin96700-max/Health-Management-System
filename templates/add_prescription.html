@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Prescription</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background: #f4f8ff;
+      }
+      
+      .topbar {
+        background: #0d6efd;
+        color: white;
+        padding: 12px 20px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .card-box {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+      
+      label {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <div>🏥 Doctor Panel</div>
+      <div>
+        <a href="{% url 'doctor_dashboard' %}" class="text-white text-decoration-none">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="container mt-4">
+      <h3>Add Prescription</h3>
+
+      <div class="card p-3">
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label>Medicines</label>
+            <textarea name="medicines" class="form-control" required>Paracetamol 500mg - 1 tab twice daily Cough Syrup - 10ml thrice daily</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label>Notes</label>
+            <textarea name="notes" class="form-control">Patient should take rest for 3 days and avoid cold food.</textarea>
+          </div>
+
+          <button class="btn btn-primary">Save Prescription</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
